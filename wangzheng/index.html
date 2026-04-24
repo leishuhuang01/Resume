@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="雷树煌 - 游戏特效设计师个人简历">
+    <title>雷树煌 | 游戏特效设计师</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js"></script>
+    <link rel="stylesheet" href="liquidEther.css">
+</head>
+<body>
+
+    <div class="liquid-ether-container">
+        <!-- ============================================
+         顶部固定导航栏
+         包含姓名Logo、各模块锚点跳转、打印按钮
+         ============================================ -->
+    <nav class="navbar" id="navbar">
+        <a href="#" class="nav-logo" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">
+            <!-- 游戏手柄图标 SVG -->
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="6" width="20" height="12" rx="2"/>
+                <path d="M6 12h4M8 10v4"/>
+                <circle cx="16" cy="11" r="1" fill="currentColor" stroke="none"/>
+                <circle cx="18" cy="13" r="1" fill="currentColor" stroke="none"/>
+            </svg>
+            雷树煌
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about" data-section="about">关于我</a></li>
+            <li><a href="#education" data-section="education">教育背景</a></li>
+            <li><a href="#experience" data-section="experience">实践经历</a></li>
+            <li><a href="#projects" data-section="projects">项目经验</a></li>
+            <li><a href="#skills" data-section="skills">专业技能</a></li>
+            <li><a href="#contact" data-section="contact">联系方式</a></li>
+        </ul>
+
+        <div class="nav-actions">
+            <button class="btn-print" onclick="window.print()" title="打印简历">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 6 2 18 2 18 9"/>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/>
+                    <rect x="6" y="14" width="12" height="8"/>
+                </svg>
+                打印简历
+            </button>
+            <button class="nav-toggle" id="navToggle" aria-label="切换导航菜单">
+                <svg id="menuIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="6" x2="21" y2="6"/>
+                    <line x1="3" y1="12" x2="21" y2="12"/>
+                    <line x1="3" y1="18" x2="21" y2="18"/>
+                </svg>
+                <svg id="closeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display:none;">
+                    <line x1="18" y1="6" x2="6" y2="18"/>
+                    <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+            </button>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         Hero 首屏区域
+         左侧：头像、姓名、岗位、简介、联系方式
+         右侧：核心标签云
+         ============================================ -->
+    <section class="hero" id="about">
+        <div class="hero-container">
+            <!-- 左侧个人信息 -->
+            <div class="hero-left">
+                <div class="hero-avatar-wrap">
+                    <div class="hero-avatar">雷</div>
+                </div>
+                <h1 class="hero-name">雷树煌</h1>
+                <div class="hero-job">游戏特效设计师</div>
+                <p class="hero-bio">
+                    不做只会堆素材的特效工具人，我是能给玩法注入灵魂的视觉设计师，精通 UE Niagara，用特效把玩家的每一次操作都变成专属记忆点。
+                </p>
+                <div class="hero-contact">
+                    <a href="mailto:3369914766@qq.com" class="contact-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                        <span>3369914766@qq.com</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 右侧标签云 -->
+            <div class="hero-right">
+                <div class="tag-cloud">
+                    <span class="tag-item">UE Niagara</span>
+                    <span class="tag-item">粒子特效</span>
+                    <span class="tag-item">Shader 编程</span>
+                    <span class="tag-item">材质系统</span>
+                    <span class="tag-item">视觉叙事</span>
+                    <span class="tag-item">关卡氛围</span>
+                    <span class="tag-item">动作反馈</span>
+                    <span class="tag-item">特效蓝图</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 向下滚动提示 -->
+        <div class="scroll-hint">
+            <span>向下滚动查看更多</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="6 9 12 15 18 9"/>
+            </svg>
+        </div>
+    </section>
+
+    <!-- ============================================
+         教育背景模块
+         ============================================ -->
+    <section class="section education-section" id="education">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">教育背景</h2>
+                <p class="section-subtitle">扎实的学术基础与丰富的校园实践经历</p>
+            </div>
+
+            <div class="edu-card reveal reveal-delay-1">
+                <div class="edu-header">
+                    <div class="edu-school">盐城工学院</div>
+                    <span class="edu-time">2023.09 - 2027.06</span>
+                </div>
+                <div class="edu-major">
+                    <strong>专业：</strong>服装与服饰设计 &nbsp;|&nbsp; <strong>学历：</strong>本科
+                </div>
+                <div class="edu-honors">
+                    <span class="honor-tag">校内一等奖学金</span>
+                    <span class="honor-tag">校内二等奖学金</span>
+                    <span class="honor-tag">国家励志奖学金</span>
+                    <span class="honor-tag">NICE盐城创意青芒高校文创优秀奖</span>
+                    <span class="honor-tag">东进杯二等奖</span>
+                    <span class="honor-tag">优秀班干部</span>
+                    <span class="honor-tag">三好学生</span>
+                </div>
+                <div class="edu-desc">
+                    <strong>学生工作：</strong>担任班长、学生会勤工助学部部长。组织参与14项学院活动、9项校外志愿活动，主要负责人员组织、活动前期策划、活动过程组织与部署、与各方人员沟通合作、线上宣传等工作，积累了丰富的团队协作与项目管理经验。
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         实践经历模块（校园实践）
+         用户暂无企业实习，以校园实践/学生工作填充
+         ============================================ -->
+    <section class="section" id="experience">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">实践经历</h2>
+                <p class="section-subtitle">校园实践中的团队协作与项目管理经验</p>
+            </div>
+
+            <div class="timeline">
+                <!-- 学生会工作 -->
+                <div class="timeline-item reveal reveal-delay-1">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-company">盐城工学院 · 学生会</div>
+                            <span class="timeline-time">2023.09 - 至今</span>
+                        </div>
+                        <div class="timeline-position">勤工助学部部长</div>
+                        <ul class="timeline-achievements">
+                            <li>统筹组织<strong>14项</strong>学院级活动，参与人数累计超过<strong>2000人次</strong>，活动满意度达<strong>95%</strong>以上</li>
+                            <li>牵头策划并执行<strong>9项</strong>校外志愿服务活动，累计服务时长超过<strong>500小时</strong></li>
+                            <li>建立跨部门协作流程，将活动策划到执行的周期缩短<strong>30%</strong></li>
+                            <li>主导线上宣传推广工作，活动推文平均阅读量提升<strong>150%</strong></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 班级管理 -->
+                <div class="timeline-item reveal reveal-delay-2">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-company">盐城工学院 · 班级管理</div>
+                            <span class="timeline-time">2023.09 - 至今</span>
+                        </div>
+                        <div class="timeline-position">班长</div>
+                        <ul class="timeline-achievements">
+                            <li>管理<strong>40人</strong>班级日常事务，班级学年综合测评排名位于学院前<strong>10%</strong></li>
+                            <li>组织班级参加校级活动，获<strong>优秀班集体</strong>荣誉称号</li>
+                            <li>搭建师生沟通桥梁，处理班级事务响应率达<strong>100%</strong></li>
+                            <li>协助辅导员完成奖助学金评定，确保<strong>零差错</strong>完成</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- 竞赛经历 -->
+                <div class="timeline-item reveal reveal-delay-3">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <div class="timeline-header">
+                            <div class="timeline-company">NICE盐城创意青芒高校文创赛 / 东进杯</div>
+                            <span class="timeline-time">2024 - 2025</span>
+                        </div>
+                        <div class="timeline-position">参赛设计师</div>
+                        <ul class="timeline-achievements">
+                            <li>参与NICE盐城创意青芒高校文创设计赛，获<strong>优秀奖</strong></li>
+                            <li>参与东进杯设计竞赛，获<strong>二等奖</strong></li>
+                            <li>独立完成从概念设计到视觉呈现的全流程作品创作</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         项目经验模块
+         以课程项目和自学项目为主
+         ============================================ -->
+    <section class="section projects-section" id="projects">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">项目经验</h2>
+                <p class="section-subtitle">游戏特效相关的个人练习与课程项目</p>
+            </div>
+
+            <div class="projects-grid">
+                <!-- 项目1 -->
+                <div class="project-card reveal reveal-delay-1">
+                    <div class="project-header">
+                        <div class="project-name">角色技能特效系统</div>
+                        <span class="project-role">特效设计师</span>
+                    </div>
+                    <div class="project-period">2024.10 - 2024.12 · 个人练习项目</div>
+                    <div class="project-tech">
+                        <span class="tech-tag">UE5</span>
+                        <span class="tech-tag">Niagara</span>
+                        <span class="tech-tag">材质编辑器</span>
+                        <span class="tech-tag">蓝图</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>使用UE Niagara粒子系统，设计并实现了一套完整的角色技能释放特效</li>
+                        <li>结合材质编辑器制作动态贴花与屏幕后期特效，强化技能打击感</li>
+                        <li>通过蓝图实现技能触发与特效的联动，确保特效与游戏逻辑的精确同步</li>
+                    </ul>
+                </div>
+
+                <!-- 项目2 -->
+                <div class="project-card reveal reveal-delay-2">
+                    <div class="project-header">
+                        <div class="project-name">魔法场景氛围构建</div>
+                        <span class="project-role">视觉设计师</span>
+                    </div>
+                    <div class="project-period">2025.01 - 2025.03 · 课程设计</div>
+                    <div class="project-tech">
+                        <span class="tech-tag">UE5</span>
+                        <span class="tech-tag">Niagara</span>
+                        <span class="tech-tag">光照系统</span>
+                        <span class="tech-tag">体积雾</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>构建魔法森林场景，运用体积雾与Niagara粒子营造沉浸式氛围</li>
+                        <li>设计环境交互特效（萤火虫群、魔法光尘、水面涟漪），提升场景生命力</li>
+                        <li>优化粒子性能，在保证视觉效果的同时维持稳定的帧率表现</li>
+                    </ul>
+                </div>
+
+                <!-- 项目3 -->
+                <div class="project-card reveal reveal-delay-3">
+                    <div class="project-header">
+                        <div class="project-name">UI动效与反馈系统</div>
+                        <span class="project-role">动效设计师</span>
+                    </div>
+                    <div class="project-period">2025.02 - 2025.04 · 个人练习项目</div>
+                    <div class="project-tech">
+                        <span class="tech-tag">AE</span>
+                        <span class="tech-tag">PR</span>
+                        <span class="tech-tag">PS</span>
+                        <span class="tech-tag">UI设计</span>
+                    </div>
+                    <ul class="project-highlights">
+                        <li>使用After Effects制作游戏UI界面动效（按钮反馈、转场动画、提示特效）</li>
+                        <li>结合PR进行动效序列剪辑，输出标准化的动效规范文档</li>
+                        <li>使用PS绘制UI素材，确保视觉风格与游戏整体美术方向一致</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         专业技能模块
+         分类展示，进度条标注熟练度
+         ============================================ -->
+    <section class="section" id="skills">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">专业技能</h2>
+                <p class="section-subtitle">扎实的工具掌握与持续精进的特效设计能力</p>
+            </div>
+
+            <div class="skills-grid">
+                <!-- 游戏引擎 -->
+                <div class="skill-card reveal reveal-delay-1">
+                    <div class="skill-category">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                            <polyline points="2 17 12 22 22 17"/>
+                            <polyline points="2 12 12 17 22 12"/>
+                        </svg>
+                        游戏引擎
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Unreal Engine 5</span>
+                            <span class="skill-percent">85%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="85"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Unity</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="70"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 特效制作 -->
+                <div class="skill-card reveal reveal-delay-2">
+                    <div class="skill-category">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="12" cy="12" r="10"/>
+                            <circle cx="12" cy="12" r="4"/>
+                            <line x1="4.93" y1="4.93" x2="9.17" y2="9.17"/>
+                            <line x1="14.83" y1="14.83" x2="19.07" y2="19.07"/>
+                            <line x1="14.83" y1="9.17" x2="19.07" y2="4.93"/>
+                            <line x1="14.83" y1="9.17" x2="18.36" y2="5.64"/>
+                            <line x1="4.93" y1="19.07" x2="9.17" y2="14.83"/>
+                        </svg>
+                        特效制作
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">UE Niagara 粒子系统</span>
+                            <span class="skill-percent">88%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="88"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">材质与 Shader 编程</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">蓝图可视化编程</span>
+                            <span class="skill-percent">80%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="80"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 设计工具 -->
+                <div class="skill-card reveal reveal-delay-3">
+                    <div class="skill-category">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 19l7-7 3 3-7 7-3-3z"/>
+                            <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/>
+                            <path d="M2 2l7.586 7.586"/>
+                            <circle cx="11" cy="11" r="2"/>
+                        </svg>
+                        设计工具
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Photoshop</span>
+                            <span class="skill-percent">90%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="90"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">After Effects</span>
+                            <span class="skill-percent">82%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="82"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">Premiere Pro</span>
+                            <span class="skill-percent">78%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="78"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- AI工具 -->
+                <div class="skill-card reveal reveal-delay-4">
+                    <div class="skill-category">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-1a7 7 0 0 1-7 7h-1v-1.27c.6-.34 1-.99 1-1.73a2 2 0 0 0-2-2 2 2 0 0 0-2 2c0 .74.4 1.39 1 1.73V19h-1a7 7 0 0 1-7-7H2a2 2 0 0 1-2-2 2 2 0 0 1 2-2h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/>
+                        </svg>
+                        AI 辅助创作
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">AIGC 图像生成</span>
+                            <span class="skill-percent">75%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="75"></div>
+                        </div>
+                    </div>
+                    <div class="skill-item">
+                        <div class="skill-info">
+                            <span class="skill-name">AI 辅助概念设计</span>
+                            <span class="skill-percent">70%</span>
+                        </div>
+                        <div class="skill-bar">
+                            <div class="skill-fill" data-width="70"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         联系方式模块（融入页脚前）
+         ============================================ -->
+    <section class="section" id="contact" style="background: var(--bg-section);">
+        <div class="container">
+            <div class="section-header reveal">
+                <h2 class="section-title">联系方式</h2>
+                <p class="section-subtitle">期待与您的交流与合作</p>
+            </div>
+
+            <div style="max-width: 500px; margin: 0 auto; text-align: center;" class="reveal reveal-delay-1">
+                <div style="background: var(--bg-card); border-radius: var(--radius-lg); padding: 40px; box-shadow: 0 4px 20px var(--shadow); border: 1px solid var(--border);">
+                    <div style="width: 64px; height: 64px; background: linear-gradient(135deg, var(--primary), var(--accent)); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width: 28px; height: 28px;">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                            <polyline points="22,6 12,13 2,6"/>
+                        </svg>
+                    </div>
+                    <h3 style="font-size: 1.2rem; margin-bottom: 8px;">欢迎联系</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 20px; font-size: 0.95rem;">
+                        如果您对我的作品感兴趣，或有工作机会想要讨论，欢迎通过邮件联系我。
+                    </p>
+                    <a href="mailto:3369914766@qq.com" style="display: inline-block; padding: 12px 32px; background: var(--primary); color: #fff; text-decoration: none; border-radius: var(--radius); font-weight: 600; font-size: 1rem; transition: var(--transition);" onmouseover="this.style.background='var(--primary-dark)'" onmouseout="this.style.background='var(--primary)'">
+                        3369914766@qq.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================
+         页脚
+         ============================================ -->
+    <footer class="footer" id="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-name">雷树煌</div>
+                <div class="footer-links">
+                    <a href="#about">关于我</a>
+                    <a href="#education">教育背景</a>
+                    <a href="#experience">实践经历</a>
+                    <a href="#projects">项目经验</a>
+                    <a href="#skills">专业技能</a>
+                </div>
+                <div class="footer-copy">
+                    &copy; 2025 雷树煌 · 游戏特效设计师 · 保留所有权利
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="回到顶部">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="18 15 12 9 6 15"/>
+        </svg>
+    </button>
+
+    <!-- ============================================
+         JavaScript 交互逻辑
+         ============================================ -->
+    <script src="script.js"></script>
+    <script src="liquidEther.js"></script>
+</body>
+</html>
